@@ -64,3 +64,15 @@ location = /index.json {
 ```
 
 （Cloudflare Pages 可在 `_headers` 里写 ` /index.json \n Access-Control-Allow-Origin: https://tangzhangming.com`。）
+
+## Cloudflare Pages
+
+| 设置 | 值 |
+| ---- | -- |
+| 构建命令 | `npm run build`（不要用 Hugo 预设的 `hugo`，否则 Tailwind 不会被编译） |
+| 构建输出目录 | `public` |
+| 环境变量 `HUGO_VERSION` | `0.164.0`（重要：Pages 默认 Hugo 版本很老，跑不了这个主题） |
+| 环境变量 `NODE_VERSION` | `22`（Tailwind v4 需要 Node ≥ 20） |
+
+跨域头已经写在 `static/_headers` 里，部署后 `/index.json` 自动带上 `Access-Control-Allow-Origin`。
+
