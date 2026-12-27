@@ -1,0 +1,8 @@
+{{- /* 分类 / 标签索引页的中文标题（Hugo 默认是 Categories / Tags） */ -}}
+{{- $title := .Title -}}
+{{- if eq .Data.Plural "tags" -}}
+  {{- $title = "标签" -}}
+{{- else if eq .Data.Plural "categories" -}}
+  {{- $title = "分类" -}}
+{{- end -}}
+{{- return $title -}}

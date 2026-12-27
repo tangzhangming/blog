@@ -1,0 +1,15 @@
+{{- $entry := .entry -}}
+{{- $page := .page -}}
+{{- $active := false -}}
+{{- if eq (default "" $entry.Params.active) "always" -}}
+  {{- $active = true -}}
+{{- else if not (hasPrefix $entry.URL "http") -}}
+  {{- if or ($page.IsMenuCurrent "main" $entry) ($page.HasMenuCurrent "main" $entry) -}}
+    {{- $active = true -}}
+  {{- end -}}
+{{- end -}}
+<a
+  href="{{ $entry.URL | absURL }}"
+  class="{{ if .mobile }}block rounded-lg px-3 py-2{{ else }}rounded-md px-3 py-1.5{{ end }} text-sm transition-colors {{ if $active }}bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300{{ else }}text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100{{ end }}"
+  {{- if $active }} aria-current="page"{{ end }}
+>{{ $entry.Name }}</a>

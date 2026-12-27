@@ -1,0 +1,9 @@
+﻿{{- /* 首页输出 /index.json（见 hugo.toml 的 [outputs]），供主站拉取“最新文章” */ -}}
+{{- $pages := first 10 site.RegularPages -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $item := dict "title" .Title "url" .Permalink "date" (.Date.Format "2006-01-02") -}}
+  {{- with .Params.tags -}}{{- $item = merge $item (dict "tags" .) -}}{{- end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- $items | jsonify (dict "indent" "  ") -}}

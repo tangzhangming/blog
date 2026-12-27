@@ -1,0 +1,76 @@
+baseURL = 'https://tangzhangming.com'
+title = '唐章明的博客'
+theme = 'ananke'
+enableRobotsTXT = true
+
+# 配置语言列表
+[languages]
+  [languages.zh-cn]
+    label = "简体中文"
+    weight = 1
+
+[pagination]
+pagerSize = 5
+
+[params]
+  description = "记录技术、思考与生活。"
+  icp = "渝ICP备2024048014号"
+  # favicon = "/favicon.ico"
+
+  [params.author]
+    name = "tangzhangming"
+
+[[menu.main]]
+identifier = "home"
+name = "首页"
+url = "/"
+weight = 1
+
+[[menu.main]]
+name = "博文"
+identifier = "archive"
+url = "/posts/"
+weight = 2
+
+[[menu.main]]
+identifier = "tags"
+name = "标签"
+url = "/tags/"
+weight = 3
+
+# 底部导航：关于我、友情链接等入口
+[[menu.footer]]
+name = "关于博主"
+identifier = "about"
+url = "/about/"
+weight = 1
+
+[[menu.footer]]
+name = "联系博主"
+identifier = "contact"
+url = "/contact/"
+weight = 2
+[[menu.footer]]
+name = "内容标签"
+identifier = "tags"
+url = "/tags/"
+weight = 3
+
+[[menu.footer]]
+name = "友情链接"
+identifier = "link"
+url = "/link/"
+weight = 4
+
+[markup.goldmark.renderer]
+unsafe = true # Enable unsafe mode to have a better experience
+
+# 目录：正文 h2 ~ h3 生成侧边目录（可按需调整 endLevel）
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = false
+
+[markup.highlight]
+style = 'github'
+noClasses = false

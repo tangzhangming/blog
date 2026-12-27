@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6572"/>
+    </marker>
+  </defs>
+  <rect width="920" height="560" fill="#fbfcfe"/>
+
+  <!-- Header boxes -->
+  <rect x="60" y="18" width="180" height="42" rx="8" fill="#e8f0fb" stroke="#4a78b0" stroke-width="1.5"/>
+  <text x="150" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#2c4a6e">用户浏览器</text>
+
+  <rect x="370" y="18" width="200" height="42" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="470" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#2e5c3a">SSO 客户端 (client)</text>
+
+  <rect x="690" y="18" width="200" height="42" rx="8" fill="#fdeeee" stroke="#c25454" stroke-width="1.5"/>
+  <text x="790" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#7a3232">SSO 服务端 (sso.com)</text>
+
+  <!-- Lifelines -->
+  <line x1="150" y1="60" x2="150" y2="500" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="470" y1="60" x2="470" y2="500" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="790" y1="60" x2="790" y2="500" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- 1 browser -> client -->
+  <line x1="155" y1="110" x2="465" y2="110" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="310" y="102" text-anchor="middle" font-size="13.5" fill="#333">① 访问受保护页面</text>
+
+  <!-- 2 client -> browser -->
+  <line x1="465" y1="158" x2="155" y2="158" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="310" y="150" text-anchor="middle" font-size="13.5" fill="#333">② 302 重定向至 SSO 登录页</text>
+
+  <!-- 3 browser -> sso -->
+  <line x1="155" y1="206" x2="785" y2="206" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="198" text-anchor="middle" font-size="13.5" fill="#333">③ 未登录则先完成登录（写 SSO 自身 session）</text>
+
+  <!-- 4 sso -> browser -->
+  <line x1="785" y1="254" x2="155" y2="254" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="246" text-anchor="middle" font-size="13.5" fill="#333">④ 302 重定向回客户端，query 带 ticket (CAS) / code (OIDC)</text>
+
+  <!-- 5 browser -> client -->
+  <line x1="155" y1="302" x2="465" y2="302" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="310" y="294" text-anchor="middle" font-size="13.5" fill="#333">⑤ 携带 ticket 回访</text>
+
+  <!-- 6 client -> sso (backend, dashed) -->
+  <line x1="465" y1="350" x2="785" y2="350" stroke="#5a6572" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <text x="630" y="342" text-anchor="middle" font-size="13.5" fill="#333">⑥ 后端直接请求：校验 ticket，换取用户信息</text>
+
+  <!-- 7 sso -> client -->
+  <line x1="785" y1="398" x2="465" y2="398" stroke="#5a6572" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <text x="630" y="390" text-anchor="middle" font-size="13.5" fill="#333">⑦ 返回用户信息</text>
+
+  <!-- 8 client -> browser -->
+  <line x1="465" y1="446" x2="155" y2="446" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="310" y="438" text-anchor="middle" font-size="13.5" fill="#333">⑧ 查/建本地用户，写客户端 session，登录完成</text>
+
+  <!-- note -->
+  <rect x="100" y="492" width="720" height="50" rx="8" fill="#fff8e6" stroke="#e0c368" stroke-width="1.2"/>
+  <text x="460" y="522" text-anchor="middle" font-size="13" fill="#7a6420">注：步骤 ③ 中 SSO 已在浏览器写下自己的登录 session，之后访问 client2、client3 等其他系统时，只需走 ②→⑦，无需再次输密码 —— 这就是“单点登录”。</text>
+</svg>

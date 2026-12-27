@@ -1,0 +1,12 @@
+name = 'tzm'
+license = 'MIT'
+licenselink = 'https://opensource.org/licenses/MIT'
+description = '极简、以文字为主的 Hugo 博客主题：Tailwind CSS v4、深色模式、代码高亮、粘性目录。'
+homepage = 'https://blog.tangzhangming.com/'
+tags = ['minimal', 'blog', 'tailwindcss', 'dark mode', 'chinese']
+features = ['syntax highlighting', 'table of contents', 'dark mode', 'responsive']
+min_version = '0.128.0'
+
+[author]
+  name = 'tangzhangming'
+  homepage = 'https://tangzhangming.com'

@@ -1,0 +1,23 @@
+{{- /*
+  目录（页内导航）
+  直接用 .Fragments.ToHTML 时，只写了 h3 的文章会被包进一个空的一级 <li> 里；
+  这里自己把标题拍平，按“文中最浅的标题层级”归一化缩进，任何写法都能得到干净的目录。
+*/ -}}
+{{- $start := 2 -}}
+{{- $end := 4 -}}
+{{- $items := partial "toc/flatten.html" (dict "headings" .Fragments.Headings "start" $start "end" $end) -}}
+
+{{- if $items -}}
+  {{- $min := 99 -}}
+  {{- range $items -}}{{- if lt .Level $min -}}{{- $min = .Level -}}{{- end -}}{{- end -}}
+  <nav class="toc" aria-label="目录">
+    <ul>
+      {{- range $items -}}
+        {{- $depth := sub .Level $min -}}
+        <li>
+          <a href="#{{ .ID }}" data-toc-depth="{{ $depth }}" class="{{ if ge $depth 2 }}pl-6{{ else if eq $depth 1 }}pl-3{{ end }}">{{ .Title | safeHTML }}</a>
+        </li>
+      {{- end -}}
+    </ul>
+  </nav>
+{{- end -}}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang | default `zh-cn` }}" class="scroll-smooth motion-reduce:scroll-auto" data-site-domain="{{ with site.Params.mainSite }}{{ (urls.Parse .).Hostname }}{{ end }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200">
+    {{ partial "header.html" . }}
+
+    <main class="flex-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "footer.html" . }}
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

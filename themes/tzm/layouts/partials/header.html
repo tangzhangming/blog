@@ -1,0 +1,40 @@
+{{- $page := . -}}
+<header class="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
+  <nav class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6" aria-label="主导航">
+    <a href="{{ site.Params.mainSite | default `/` }}" class="group flex items-center gap-2.5 font-semibold text-zinc-900 dark:text-zinc-100">
+      <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 font-mono text-[11px] font-bold text-white shadow-sm transition-transform duration-300 group-hover:-rotate-6">&lt;/&gt;</span>
+      <span class="text-[15px]">{{ site.Params.author | default site.Title }}</span>
+    </a>
+
+    <div class="flex items-center gap-1">
+      <ul class="hidden items-center gap-1 sm:flex">
+        {{- range site.Menus.main }}
+        <li>{{ partial "menu-link.html" (dict "entry" . "page" $page) }}</li>
+        {{- end }}
+      </ul>
+
+      {{- with site.Params.github }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="icon-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      {{- end }}
+
+      <button id="theme-toggle" type="button" class="icon-btn" aria-label="切换深色 / 浅色模式" title="切换深色 / 浅色模式">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-[18px] w-[18px] dark:hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden h-[18px] w-[18px] dark:block" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <details id="mobile-menu" class="group relative sm:hidden">
+        <summary class="icon-btn" aria-label="打开菜单" title="菜单">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 group-open:hidden" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5 group-open:block" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </summary>
+        <div class="absolute top-full right-2 mt-2 w-44 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+          {{- range site.Menus.main }}
+          {{ partial "menu-link.html" (dict "entry" . "page" $page "mobile" true) }}
+          {{- end }}
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>

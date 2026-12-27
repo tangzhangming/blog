@@ -1,0 +1,4 @@
+{{- with resources.Get "js/main.js" -}}
+  {{- $js := . | minify | fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+{{- end -}}

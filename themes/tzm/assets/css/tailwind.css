@@ -1,0 +1,122 @@
+/*
+ * tzm 主题样式（源文件）
+ * 运行 `npm run css:build` 编译为 assets/css/main.css，Hugo 实际加载的是编译结果。
+ * 头部 / 底部 / 图标按钮的样式与主站 site/src/assets/main.css 保持一致，改动请两边同步。
+ */
+@import "tailwindcss";
+@import "./syntax.css";
+@plugin "@tailwindcss/typography";
+
+/* 深色模式：<html class="dark">，由 head.html 里的内联脚本根据 cookie / 系统偏好设置 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code", "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    /* 点击目录跳转时，给粘性头部留出空间 */
+    scroll-padding-top: 5.5rem;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::selection {
+    background-color: theme(--color-indigo-200);
+    color: theme(--color-indigo-950);
+  }
+
+  .dark ::selection {
+    background-color: theme(--color-indigo-500);
+    color: theme(--color-white);
+  }
+}
+
+@layer components {
+  /* 头部右侧的图标按钮（GitHub、主题切换、菜单） */
+  .icon-btn {
+    @apply inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100;
+  }
+}
+
+/* ---------- 文章正文 ---------- */
+.prose {
+  --tw-prose-pre-bg: theme(--color-zinc-50);
+  --tw-prose-code: theme(--color-indigo-600);
+  --tw-prose-quote-borders: theme(--color-zinc-300);
+  --tw-prose-counters: theme(--color-zinc-400);
+}
+.dark .prose {
+  --tw-prose-pre-bg: theme(--color-zinc-900);
+  --tw-prose-code: theme(--color-indigo-400);
+  --tw-prose-quote-borders: theme(--color-zinc-700);
+}
+
+/* 代码块：main.js 会给 .highlight 加上语言标签 + 复制按钮（.has-header），没有 JS 时也保持可用 */
+.highlight {
+  @apply relative;
+}
+.highlight.has-header {
+  @apply my-8 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800;
+}
+.highlight.has-header pre {
+  margin: 0;
+  border-radius: 0;
+}
+.code-header {
+  @apply flex items-center justify-between border-b border-zinc-200 bg-zinc-100 px-4 py-1.5 font-mono text-xs text-zinc-500 dark:border-zinc-700/70 dark:bg-zinc-800/60 dark:text-zinc-400;
+}
+.code-copy {
+  @apply -mr-1 cursor-pointer rounded px-2 py-0.5 font-sans text-xs text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-100;
+}
+/* 行内代码 */
+.prose :where(code):not(:where([class~="not-prose"] *)) {
+  @apply rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.875em] font-medium before:content-none after:content-none dark:border-zinc-700/70 dark:bg-zinc-800/70;
+}
+.prose :where(pre code):not(:where([class~="not-prose"] *)) {
+  @apply border-0 bg-transparent p-0 font-normal;
+}
+.prose :where(a) {
+  @apply decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-current dark:decoration-zinc-600;
+}
+.prose :where(h2, h3, h4) {
+  @apply scroll-mt-24;
+}
+.prose :where(table) {
+  @apply text-[15px];
+}
+.prose :where(figcaption) {
+  @apply mt-2 text-center text-sm text-zinc-500 dark:text-zinc-400;
+}
+/* 中文不需要斜体和英文引号装饰 */
+.prose :where(blockquote) {
+  @apply not-italic;
+}
+.prose :where(blockquote) p:first-of-type::before,
+.prose :where(blockquote) p:last-of-type::after {
+  content: none;
+}
+
+/* ---------- 目录（页内导航） ---------- */
+.toc ul {
+  @apply space-y-0.5;
+}
+.toc li {
+  @apply leading-snug;
+}
+.toc a {
+  @apply block py-1 text-[13px] text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100;
+}
+.toc a[data-toc-depth="1"],
+.toc a[data-toc-depth="2"] {
+  @apply text-xs text-zinc-400 dark:text-zinc-500;
+}
+.toc a.active {
+  @apply font-medium text-indigo-600 dark:text-indigo-400;
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6572"/>
+    </marker>
+  </defs>
+  <rect width="940" height="450" fill="#fbfcfe"/>
+
+  <!-- Step 1: user clicks logout on client1 -->
+  <rect x="40" y="50" width="220" height="60" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="150" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#2e5c3a">① 用户在 client1 点击退出</text>
+  <text x="150" y="96" text-anchor="middle" font-size="12" fill="#5c7a63">（client1 自身 session 失效）</text>
+
+  <!-- arrow to SSO -->
+  <line x1="265" y1="80" x2="370" y2="80" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="317" y="72" text-anchor="middle" font-size="12.5" fill="#333">302 跳转</text>
+
+  <!-- SSO logout page -->
+  <rect x="375" y="50" width="270" height="60" rx="8" fill="#fdeeee" stroke="#c25454" stroke-width="1.5"/>
+  <text x="510" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#7a3232">② SSO 退出页</text>
+  <text x="510" y="96" text-anchor="middle" font-size="12" fill="#a05858">account.sso.com/logout（清 SSO session）</text>
+
+  <!-- arrow down: return array -->
+  <line x1="510" y1="115" x2="510" y2="170" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="530" y="148" text-anchor="middle" font-size="12.5" fill="#333">③ 返回各站点的 logout URL 数组</text>
+
+  <!-- array box -->
+  <rect x="290" y="175" width="440" height="104" rx="8" fill="#f4f6fa" stroke="#8a97a8" stroke-width="1.2"/>
+  <text x="510" y="199" text-anchor="middle" font-size="12.5" fill="#3d4a5c" font-family="Consolas,monospace">
+    <tspan x="510" dy="0">[ "client1.com/logout",</tspan>
+    <tspan x="510" dy="20">  "client2.com/logout",</tspan>
+    <tspan x="510" dy="20">  "client3.com/logout" ]</tspan>
+  </text>
+
+  <!-- JS loop label -->
+  <text x="510" y="312" text-anchor="middle" font-size="13" fill="#333" font-weight="600">④ 退出页 JS 轮流请求（亦可用 iframe / &lt;img&gt; 跨域请求）</text>
+
+  <!-- arrows to 3 logout pages -->
+  <line x1="380" y1="322" x2="180" y2="378" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="510" y1="322" x2="470" y2="378" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="322" x2="760" y2="378" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- logout page boxes -->
+  <rect x="50" y="382" width="220" height="50" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="160" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#2e5c3a">client1.com/logout</text>
+  <text x="160" y="421" text-anchor="middle" font-size="12" fill="#5c7a63">使本站 session 失效 / cookie 过期</text>
+
+  <rect x="360" y="382" width="220" height="50" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="470" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#2e5c3a">client2.com/logout</text>
+  <text x="470" y="421" text-anchor="middle" font-size="12" fill="#5c7a63">使本站 session 失效 / cookie 过期</text>
+
+  <rect x="670" y="382" width="220" height="50" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="780" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#2e5c3a">client3.com/logout</text>
+  <text x="780" y="421" text-anchor="middle" font-size="12" fill="#5c7a63">使本站 session 失效 / cookie 过期</text>
+</svg>

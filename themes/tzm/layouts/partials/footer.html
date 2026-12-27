@@ -1,0 +1,22 @@
+{{- $main := strings.TrimSuffix "/" (site.Params.mainSite | default `/`) -}}
+<footer class="border-t border-zinc-200/70 dark:border-zinc-800/70">
+  <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-zinc-400">
+    <p>
+      © {{ now.Format "2006" }} {{ site.Params.author | default site.Title }}
+      · <a href="{{ $main }}" class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">{{ $main | replaceRE "^https?://" "" }}</a>
+    </p>
+    <ul class="flex flex-wrap items-center gap-4">
+      {{- with site.Params.github }}
+      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">GitHub</a></li>
+      {{- end }}
+      <li><a href="{{ `index.xml` | absURL }}" class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">RSS</a></li>
+      <li><a href="{{ $main }}/about" class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">关于我</a></li>
+      <li><a href="{{ $main }}/links" class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">友链</a></li>
+    </ul>
+  </div>
+  {{- with site.Params.icp }}
+  <div class="mx-auto max-w-5xl px-4 pb-6 text-xs text-zinc-400 sm:px-6 dark:text-zinc-500">
+    <a href="{{ site.Params.icpUrl | default `https://beian.miit.gov.cn/` }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-600 dark:hover:text-zinc-300">{{ . }}</a>
+  </div>
+  {{- end }}
+</footer>

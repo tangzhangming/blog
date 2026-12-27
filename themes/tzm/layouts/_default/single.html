@@ -1,0 +1,71 @@
+﻿{{ define "main" }}
+  {{- $toc := .Fragments -}}
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-12">
+      <div class="mx-auto w-full max-w-2xl xl:mx-0">
+        <nav class="mb-6 text-sm text-zinc-400 dark:text-zinc-500" aria-label="位置">
+          <a href="{{ site.BaseURL }}" class="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200">博客</a>
+          {{- with .Parent }}{{ if not .IsHome }}<span class="mx-1.5">/</span><a href="{{ .RelPermalink }}" class="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200">{{ .Title }}</a>{{ end }}{{ end }}
+        </nav>
+
+        <h1 class="text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">{{ .Title }}</h1>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-zinc-400 dark:text-zinc-500">
+          <time datetime="{{ .Date.Format `2006-01-02` }}" class="font-mono tabular-nums">{{ .Date.Format "2006-01-02" }}</time>
+          {{- range .GetTerms "tags" }}
+          <a href="{{ .RelPermalink }}" class="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 transition-colors hover:bg-indigo-50 hover:text-indigo-700 dark:bg-zinc-800/70 dark:text-zinc-300 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300">#{{ or .Data.Term .Title }}</a>
+          {{- end }}
+        </div>
+
+        {{- /* 手机 / 平板：折叠目录 */ -}}
+        {{- if $toc.Identifiers }}
+        <details class="group mt-6 rounded-xl border border-zinc-200 bg-zinc-50/60 xl:hidden dark:border-zinc-800 dark:bg-zinc-900/40">
+          <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <span>目录</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-zinc-400 transition-transform duration-200 group-open:rotate-180 dark:text-zinc-500" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="border-t border-zinc-200 px-4 py-3 dark:border-zinc-800">
+            {{ partial "toc.html" . }}
+          </div>
+        </details>
+        {{- end }}
+
+        <div class="prose prose-zinc mt-10 max-w-none dark:prose-invert prose-p:leading-[1.9] prose-li:leading-[1.8] prose-headings:font-semibold prose-h2:mt-12 prose-h3:mt-10 prose-hr:my-8">
+          {{ .Content }}
+        </div>
+
+        {{- $prev := .PrevInSection -}}
+        {{- $next := .NextInSection -}}
+        {{- if or $prev $next }}
+        <nav class="mt-14 grid gap-3 border-t border-zinc-200 pt-8 sm:grid-cols-2 dark:border-zinc-800" aria-label="上一篇 / 下一篇">
+          {{- with $next }}
+          <a href="{{ .RelPermalink }}" class="group rounded-xl border border-zinc-200 p-4 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5">
+            <span class="text-xs text-zinc-400 dark:text-zinc-500">← 较新一篇</span>
+            <span class="mt-1 block font-medium text-zinc-800 group-hover:text-indigo-700 dark:text-zinc-200 dark:group-hover:text-indigo-300">{{ .Title }}</span>
+          </a>
+          {{- else }}
+          <span class="hidden sm:block"></span>
+          {{- end }}
+          {{- with $prev }}
+          <a href="{{ .RelPermalink }}" class="group rounded-xl border border-zinc-200 p-4 text-right transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5">
+            <span class="text-xs text-zinc-400 dark:text-zinc-500">较旧一篇 →</span>
+            <span class="mt-1 block font-medium text-zinc-800 group-hover:text-indigo-700 dark:text-zinc-200 dark:group-hover:text-indigo-300">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </nav>
+        {{- end }}
+      </div>
+
+      {{- /* 桌面：右侧粘性目录 */ -}}
+      <aside class="hidden xl:block">
+        {{- if $toc.Identifiers }}
+        <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto py-2">
+          <p class="mb-3 text-xs font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">目录</p>
+          {{ partial "toc.html" . }}
+          <a href="#" data-scroll-top class="mt-6 inline-block text-xs text-zinc-400 transition-colors hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200">↑ 回到顶部</a>
+        </div>
+        {{- end }}
+      </aside>
+    </div>
+  </article>
+{{ end }}

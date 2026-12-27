@@ -1,0 +1,10 @@
+# Hugo 构建产物与缓存
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 由 themes/tzm/assets/css/tailwind.css 编译生成（npm run css:build）
+themes/tzm/assets/css/main.css
+
+# Node
+node_modules/

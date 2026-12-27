@@ -1,0 +1,81 @@
+baseURL = 'https://blog.tangzhangming.com/'
+title = '唐章明的博客'
+theme = 'tzm'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+enableRobotsTXT = true
+timeZone = 'Asia/Shanghai'
+
+# 首页额外输出 index.json，供主站（tangzhangming.com）拉取“最新文章”
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+# 配置语言列表
+[languages]
+  [languages.zh-cn]
+    label = '简体中文'
+    weight = 1
+    title = '唐章明的博客'
+
+[params]
+  description = '记录技术、思考与生活。'
+  author = '唐章明'
+  # 主站地址：头部“首页 / 关于 / 友链”与深色模式 cookie 的域名都从这里推导
+  mainSite = 'https://tangzhangming.com'
+  github = 'https://github.com/tangzhangming'
+  email = 'id@tangzhangming.com'
+  icp = '渝ICP备2024048014号'
+  icpUrl = 'https://beian.miit.gov.cn/'
+
+# 头部导航：与主站保持一致，跨子域名链接
+[menus]
+  [[menus.main]]
+    name = '首页'
+    url = 'https://tangzhangming.com/'
+    weight = 1
+
+  [[menus.main]]
+    name = '博客'
+    url = '/'
+    weight = 2
+    [menus.main.params]
+      # 本站自身所在的链接，始终高亮
+      active = 'always'
+
+  [[menus.main]]
+    name = '关于'
+    url = 'https://tangzhangming.com/about'
+    weight = 3
+
+  [[menus.main]]
+    name = '友链'
+    url = 'https://tangzhangming.com/links'
+    weight = 4
+
+[markup]
+  defaultMarkdownHandler = 'goldmark'
+
+  [markup.goldmark.renderer]
+    unsafe = true # 允许文章里写 HTML
+
+  [markup.goldmark.parser]
+    autoHeadingID = true
+    [markup.goldmark.parser.attribute]
+      block = true # 允许 {#id .class} 之类的块级属性
+      title = true # 标题后可写 {#custom-id}
+
+  # 代码高亮：使用 class 而不是内联样式，这样明暗主题可以各用一套配色（见 themes/tzm/assets/css/syntax.css）
+  [markup.highlight]
+    style = 'github'
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    tabWidth = 4
+
+  # 目录：h2 ~ h4
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false

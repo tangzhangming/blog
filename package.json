@@ -1,0 +1,19 @@
+{
+  "name": "blog",
+  "private": true,
+  "version": "0.0.0",
+  "description": "唐章明的博客（Hugo + 主题 tzm）",
+  "type": "module",
+  "scripts": {
+    "css:build": "tailwindcss -i themes/tzm/assets/css/tailwind.css -o themes/tzm/assets/css/main.css --minify",
+    "css:watch": "tailwindcss -i themes/tzm/assets/css/tailwind.css -o themes/tzm/assets/css/main.css --watch",
+    "dev": "concurrently -k -n css,hugo -c magenta,cyan \"npm:css:watch\" \"hugo server -MDF\"",
+    "build": "npm run css:build && hugo --gc --minify --cleanDestinationDir"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

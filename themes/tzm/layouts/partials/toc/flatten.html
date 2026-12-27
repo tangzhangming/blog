@@ -1,0 +1,14 @@
+{{- /*
+  递归拍平标题树（.Fragments.Headings 是按文档顺序嵌套的），返回按出现顺序排列的 [{ ID, Title, Level }]
+  上下文：dict "headings" []Heading "start" int "end" int
+*/ -}}
+{{- $out := slice -}}
+{{- range .headings -}}
+  {{- if and (ge .Level $.start) (le .Level $.end) -}}
+    {{- $out = $out | append (dict "ID" .ID "Title" .Title "Level" .Level) -}}
+  {{- end -}}
+  {{- with .Headings -}}
+    {{- $out = $out | append (partial "toc/flatten.html" (dict "headings" . "start" $.start "end" $.end)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

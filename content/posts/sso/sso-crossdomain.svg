@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6572"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#fbfcfe"/>
+
+  <text x="470" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#3d4a5c">多根域名下的登录态同步（crossdomain + is_login cookie）</text>
+
+  <!-- Row 1: login at SSO -->
+  <rect x="40" y="60" width="250" height="56" rx="8" fill="#fdeeee" stroke="#c25454" stroke-width="1.5"/>
+  <text x="165" y="84" text-anchor="middle" font-size="13.5" font-weight="600" fill="#7a3232">① 用户在 account.taobao.com 登录成功</text>
+  <text x="165" y="103" text-anchor="middle" font-size="12" fill="#a05858">（浏览器写下 taobao.com 的登录 cookie）</text>
+
+  <line x1="295" y1="88" x2="395" y2="88" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="345" y="80" text-anchor="middle" font-size="12" fill="#333">JS / iframe</text>
+
+  <!-- crossdomain pages -->
+  <rect x="400" y="60" width="240" height="56" rx="8" fill="#e8f0fb" stroke="#4a78b0" stroke-width="1.5"/>
+  <text x="520" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#2c4a6e">② login.tmall.com/sso/crossdomain</text>
+  <text x="520" y="103" text-anchor="middle" font-size="12" fill="#57708c">在 tmall.com 根域写 is_login=1</text>
+
+  <rect x="680" y="60" width="240" height="56" rx="8" fill="#e8f0fb" stroke="#4a78b0" stroke-width="1.5"/>
+  <text x="800" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#2c4a6e">② login.1688.com/sso/crossdomain</text>
+  <text x="800" y="103" text-anchor="middle" font-size="12" fill="#57708c">在 1688.com 根域写 is_login=1</text>
+
+  <!-- divider -->
+  <line x1="40" y1="150" x2="900" y2="150" stroke="#d5dce5" stroke-width="1" stroke-dasharray="6 5"/>
+
+  <!-- Row 2: visiting tmall -->
+  <rect x="40" y="180" width="200" height="56" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="140" y="204" text-anchor="middle" font-size="13.5" font-weight="600" fill="#2e5c3a">③ 用户访问 www.tmall.com</text>
+  <text x="140" y="223" text-anchor="middle" font-size="12" fill="#5c7a63">（无需登录即可浏览）</text>
+
+  <rect x="290" y="180" width="200" height="56" rx="8" fill="#fff8e6" stroke="#e0c368" stroke-width="1.5"/>
+  <text x="390" y="204" text-anchor="middle" font-size="13" font-weight="600" fill="#7a6420">④ 读到 tmall.com 下</text>
+  <text x="390" y="223" text-anchor="middle" font-size="12" fill="#8f7a35">is_login cookie，为 1</text>
+
+  <rect x="540" y="180" width="200" height="56" rx="8" fill="#fdeeee" stroke="#c25454" stroke-width="1.5"/>
+  <text x="640" y="204" text-anchor="middle" font-size="13" font-weight="600" fill="#7a3232">⑤ 自动重定向</text>
+  <text x="640" y="223" text-anchor="middle" font-size="12" fill="#a05858">account.taobao.com/sso/login</text>
+
+  <rect x="790" y="180" width="130" height="56" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.5"/>
+  <text x="855" y="204" text-anchor="middle" font-size="13" font-weight="600" fill="#2e5c3a">⑥ 302 带票据</text>
+  <text x="855" y="223" text-anchor="middle" font-size="12" fill="#5c7a63">跳回 tmall</text>
+
+  <line x1="245" y1="208" x2="285" y2="208" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="495" y1="208" x2="535" y2="208" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="745" y1="208" x2="785" y2="208" stroke="#5a6572" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ticket exchange -->
+  <text x="470" y="290" text-anchor="middle" font-size="13" fill="#333" font-weight="600">⑦ www.tmall.com/login?ticket=xxx 后端校验票据、查/建本地用户、写 tmall 自己的 session</text>
+
+  <rect x="330" y="315" width="280" height="48" rx="8" fill="#eaf4ea" stroke="#4c9a5f" stroke-width="1.8"/>
+  <text x="470" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#2e5c3a">登录完成 ✓（对用户完全无感）</text>
+
+  <!-- divider -->
+  <line x1="40" y1="392" x2="900" y2="392" stroke="#d5dce5" stroke-width="1" stroke-dasharray="6 5"/>
+
+  <!-- cookies state row -->
+  <text x="470" y="424" text-anchor="middle" font-size="13" fill="#5c6b7c">此后各根域名下的 cookie 状态：</text>
+
+  <!-- cookie boxes -->
+  <rect x="90" y="448" width="220" height="70" rx="10" fill="#fdf6e3" stroke="#d8b53c" stroke-width="1.5"/>
+  <text x="200" y="472" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6d1a">taobao.com（SSO 域）</text>
+  <text x="200" y="492" text-anchor="middle" font-size="12" fill="#8a6d1a" font-family="Consolas,monospace">SSO 登录 cookie</text>
+  <text x="200" y="508" text-anchor="middle" font-size="11.5" fill="#a58b3c">保存真实登录态</text>
+
+  <rect x="360" y="448" width="220" height="70" rx="10" fill="#fdf6e3" stroke="#d8b53c" stroke-width="1.5"/>
+  <text x="470" y="472" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6d1a">tmall.com</text>
+  <text x="470" y="492" text-anchor="middle" font-size="12" fill="#8a6d1a" font-family="Consolas,monospace">is_login=1 + 自身 session</text>
+  <text x="470" y="508" text-anchor="middle" font-size="11.5" fill="#a58b3c">仅为登录标识</text>
+
+  <rect x="630" y="448" width="220" height="70" rx="10" fill="#fdf6e3" stroke="#d8b53c" stroke-width="1.5"/>
+  <text x="740" y="472" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6d1a">1688.com</text>
+  <text x="740" y="492" text-anchor="middle" font-size="12" fill="#8a6d1a" font-family="Consolas,monospace">is_login=1 + 自身 session</text>
+  <text x="740" y="508" text-anchor="middle" font-size="11.5" fill="#a58b3c">仅为登录标识</text>
+</svg>
