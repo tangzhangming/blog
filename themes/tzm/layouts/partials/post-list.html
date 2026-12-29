@@ -1,0 +1,40 @@
+{{- /* 文章列表：flat=true 平铺（首页），flat=false 按年份分组（归档 / 分类 / 标签页） */ -}}
+{{- $pages := .pages -}}
+{{- if .flat -}}
+  {{- with $pages }}
+  <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
+    {{- range . }}
+    <li>
+      <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" class="group flex items-baseline gap-4 py-3.5">
+        <time datetime="{{ .Date.Format `2006-01-02` }}" class="w-[5.5rem] shrink-0 font-mono text-xs text-zinc-400 tabular-nums transition-colors group-hover:text-indigo-500 dark:text-zinc-500 dark:group-hover:text-indigo-400">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="font-medium text-zinc-800 transition-colors group-hover:text-indigo-600 dark:text-zinc-200 dark:group-hover:text-indigo-400">{{ .Title }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="text-zinc-400 dark:text-zinc-500">这里还没有文章。</p>
+  {{- end }}
+{{- else -}}
+  {{- with $pages.GroupByDate "2006" "desc" }}
+  <div class="divide-y divide-zinc-200 dark:divide-zinc-800">
+    {{- range . }}
+    <section class="grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[5rem_1fr] sm:py-7">
+      <h2 class="text-sm font-semibold text-zinc-400 tabular-nums sm:text-base sm:leading-8 dark:text-zinc-500">{{ .Key }}</h2>
+      <ul class="divide-y divide-zinc-100 dark:divide-zinc-800/60">
+        {{- range .Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" class="group flex items-baseline gap-4 py-2.5">
+            <time datetime="{{ .Date.Format `2006-01-02` }}" class="w-12 shrink-0 font-mono text-xs text-zinc-400 tabular-nums transition-colors group-hover:text-indigo-500 dark:text-zinc-500 dark:group-hover:text-indigo-400">{{ .Date.Format "01-02" }}</time>
+            <span class="font-medium text-zinc-800 transition-colors group-hover:text-indigo-600 dark:text-zinc-200 dark:group-hover:text-indigo-400">{{ .Title }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="text-zinc-400 dark:text-zinc-500">这里还没有文章。</p>
+  {{- end }}
+{{- end -}}

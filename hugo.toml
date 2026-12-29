@@ -53,6 +53,27 @@ timeZone = 'Asia/Shanghai'
     url = 'https://tangzhangming.com/links'
     weight = 4
 
+# 博客站内导航：显示在公用顶部导航下方，只在博客内部跳转
+  [[menus.blog]]
+    name = '首页'
+    url = '/'
+    weight = 1
+
+  [[menus.blog]]
+    name = '归档'
+    url = '/posts/'
+    weight = 2
+
+  [[menus.blog]]
+    name = '分类'
+    url = '/categories/'
+    weight = 3
+
+  [[menus.blog]]
+    name = '标签'
+    url = '/tags/'
+    weight = 4
+
 [markup]
   defaultMarkdownHandler = 'goldmark'
 

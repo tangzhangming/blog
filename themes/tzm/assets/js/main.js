@@ -53,6 +53,22 @@
     })
   }
 
+  /* ---------- 文章页返回：从站内页面打开时回到来源页，否则回首页 ---------- */
+  var back = doc.querySelector('[data-post-back]')
+  if (back) {
+    back.addEventListener('click', function (e) {
+      var ref = doc.referrer
+      if (!ref) return
+      try {
+        var url = new URL(ref)
+        if (url.origin === location.origin && url.pathname !== location.pathname) {
+          e.preventDefault()
+          location.href = ref
+        }
+      } catch (err) {}
+    })
+  }
+
   /* ---------- 代码块：语言标签 + 复制按钮 ---------- */
   Array.prototype.forEach.call(doc.querySelectorAll('.highlight'), function (block) {
     var code = block.querySelector('pre code')

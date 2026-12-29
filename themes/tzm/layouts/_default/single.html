@@ -1,21 +1,28 @@
 ﻿{{ define "main" }}
   {{- $toc := .Fragments -}}
-  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+  <article class="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-7">
     <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-12">
       <div class="mx-auto w-full max-w-2xl xl:mx-0">
-        <nav class="mb-6 text-sm text-zinc-400 dark:text-zinc-500" aria-label="位置">
-          <a href="{{ site.BaseURL }}" class="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200">博客</a>
-          {{- with .Parent }}{{ if not .IsHome }}<span class="mx-1.5">/</span><a href="{{ .RelPermalink }}" class="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200">{{ .Title }}</a>{{ end }}{{ end }}
-        </nav>
+        <header class="mb-8">
+          <div class="mb-5">
+            <a
+              href="{{ site.Home.RelPermalink }}"
+              data-post-back
+              class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-600 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-300"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              返回
+            </a>
+          </div>
+          <h1 class="text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">{{ .Title }}</h1>
 
-        <h1 class="text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">{{ .Title }}</h1>
-
-        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-zinc-400 dark:text-zinc-500">
-          <time datetime="{{ .Date.Format `2006-01-02` }}" class="font-mono tabular-nums">{{ .Date.Format "2006-01-02" }}</time>
-          {{- range .GetTerms "tags" }}
-          <a href="{{ .RelPermalink }}" class="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 transition-colors hover:bg-indigo-50 hover:text-indigo-700 dark:bg-zinc-800/70 dark:text-zinc-300 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300">#{{ or .Data.Term .Title }}</a>
-          {{- end }}
-        </div>
+          <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-zinc-400 dark:text-zinc-500">
+            <time datetime="{{ .Date.Format `2006-01-02` }}" class="font-mono tabular-nums">{{ .Date.Format "2006-01-02" }}</time>
+            {{- range .GetTerms "tags" }}
+            <a href="{{ .RelPermalink }}" class="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 transition-colors hover:bg-indigo-50 hover:text-indigo-700 dark:bg-zinc-800/70 dark:text-zinc-300 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300">#{{ or .Data.Term .Title }}</a>
+            {{- end }}
+          </div>
+        </header>
 
         {{- /* 手机 / 平板：折叠目录 */ -}}
         {{- if $toc.Identifiers }}
@@ -39,7 +46,7 @@
         {{- if or $prev $next }}
         <nav class="mt-14 grid gap-3 border-t border-zinc-200 pt-8 sm:grid-cols-2 dark:border-zinc-800" aria-label="上一篇 / 下一篇">
           {{- with $next }}
-          <a href="{{ .RelPermalink }}" class="group rounded-xl border border-zinc-200 p-4 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5">
+          <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" class="group rounded-xl border border-zinc-200 p-4 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5">
             <span class="text-xs text-zinc-400 dark:text-zinc-500">← 较新一篇</span>
             <span class="mt-1 block font-medium text-zinc-800 group-hover:text-indigo-700 dark:text-zinc-200 dark:group-hover:text-indigo-300">{{ .Title }}</span>
           </a>
@@ -47,7 +54,7 @@
           <span class="hidden sm:block"></span>
           {{- end }}
           {{- with $prev }}
-          <a href="{{ .RelPermalink }}" class="group rounded-xl border border-zinc-200 p-4 text-right transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5">
+          <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" class="group rounded-xl border border-zinc-200 p-4 text-right transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5">
             <span class="text-xs text-zinc-400 dark:text-zinc-500">较旧一篇 →</span>
             <span class="mt-1 block font-medium text-zinc-800 group-hover:text-indigo-700 dark:text-zinc-200 dark:group-hover:text-indigo-300">{{ .Title }}</span>
           </a>

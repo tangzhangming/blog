@@ -1,0 +1,33 @@
+{{- /* 分类侧边栏：桌面端竖排在左，移动端两列排列 */ -}}
+{{- $taxonomy := site.GetPage "/categories" -}}
+{{- $isAll := or .IsHome (eq .Kind "taxonomy") -}}
+<aside class="w-full shrink-0 sm:sticky sm:top-20 sm:w-44 sm:self-start">
+  <nav aria-label="分类导航">
+    <ul class="grid grid-cols-2 gap-1.5 sm:flex sm:flex-col sm:gap-0.5">
+      {{- /* “全部”指向博客首页（平铺全部文章） */ -}}
+      <li>
+        <a
+          href="{{ site.Home.RelPermalink }}"
+          class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors {{ if $isAll }}bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300{{ else }}text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100{{ end }}"
+          {{- if $isAll }} aria-current="page"{{ end }}
+        >
+          <span>全部</span>
+          <span class="font-mono text-xs {{ if $isAll }}text-indigo-500/80 dark:text-indigo-300/80{{ else }}text-zinc-400 dark:text-zinc-500{{ end }}">{{ len site.RegularPages }}</span>
+        </a>
+      </li>
+      {{- range $taxonomy.Pages.ByWeight }}
+      {{- $active := eq $.RelPermalink .RelPermalink }}
+      <li>
+        <a
+          href="{{ .RelPermalink }}"
+          class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors {{ if $active }}bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300{{ else }}text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100{{ end }}"
+          {{- if $active }} aria-current="page"{{ end }}
+        >
+          <span>{{ .Title }}</span>
+          <span class="font-mono text-xs {{ if $active }}text-indigo-500/80 dark:text-indigo-300/80{{ else }}text-zinc-400 dark:text-zinc-500{{ end }}">{{ len .RegularPages }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </nav>
+</aside>

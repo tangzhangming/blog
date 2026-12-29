@@ -19,6 +19,8 @@
 
 @layer base {
   html {
+    /* 始终保留垂直滚动条，避免短页面与长页面切换时因滚动条出现/消失而左右抖动 */
+    overflow-y: scroll;
     /* 点击目录跳转时，给粘性头部留出空间 */
     scroll-padding-top: 5.5rem;
   }
@@ -39,7 +41,7 @@
 }
 
 @layer components {
-  /* 头部右侧的图标按钮（GitHub、主题切换、菜单） */
+  /* 头部右侧的图标按钮（主题切换、菜单） */
   .icon-btn {
     @apply inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100;
   }
@@ -87,6 +89,10 @@
 }
 .prose :where(h2, h3, h4) {
   @apply scroll-mt-24;
+}
+/* 长路径 / 长 Code 不撑破正文，避免文章页在窄屏出现整页横向滚动 */
+.prose :where(p, li, dd, dt, td, th) {
+  overflow-wrap: anywhere;
 }
 .prose :where(table) {
   @apply text-[15px];
